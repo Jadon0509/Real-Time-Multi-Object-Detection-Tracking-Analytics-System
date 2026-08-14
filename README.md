@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Real-Time Multi-Object Detection, Tracking & Analytics System
 
 An end-to-end computer vision system that detects objects in real time, tracks
@@ -167,3 +168,6 @@ pytest tests/ -v
 - Push analytics to a time-series DB (InfluxDB/Prometheus) for a Grafana dashboard
 - Fine-tune YOLOv8 on a custom dataset for domain-specific classes
 - Containerize with Docker for deployment, once the core system is stable
+=======
+# Real-Time-Multi-Object-Detection-Tracking-Analytics-System
+>>>>>>> 87e765c1762b35de031a6ab1154e80b59489741d
