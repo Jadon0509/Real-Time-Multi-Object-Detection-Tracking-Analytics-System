@@ -1,0 +1,37 @@
+# Real-Time Multi-Object Detection & Tracking - configuration
+
+model_path: yolov8n.pt        # use yolov8n-seg.pt for instance segmentation masks
+                               # use yolov8s-world.pt for open-vocabulary (zero-shot) detection
+use_segmentation: false
+conf_threshold: 0.4
+classes:                      # leave empty / remove to track all 80 COCO classes
+  - person
+  - car
+  - bus
+  - truck
+  - bicycle
+  - motorcycle
+
+# Only used when model_path is a "*-world.pt" model. Lets you detect ANY object
+# by describing it in text -- not limited to COCO's 80 fixed classes.
+# Example: open_vocab_prompts: ["traffic cone", "delivery box", "yellow helmet"]
+open_vocab_prompts: null
+
+source: "0"                   # "0" = webcam, or a path like "video.mp4"
+save_path: output_annotated.mp4
+display: true
+log_csv_path: analytics_log.csv
+
+# Virtual lines for IN/OUT crossing counts (coordinates are normalized 0-1,
+# so the same config works at any resolution). A horizontal line across the
+# middle of the frame is a common "footfall counter" setup.
+line_zones:
+  - name: entrance_line
+    x1: 0.0
+    y1: 0.55
+    x2: 1.0
+    y2: 0.55
+
+api_enabled: false
+api_host: "0.0.0.0"
+api_port: 8000

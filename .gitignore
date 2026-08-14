@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+venv/
+env/
+.venv/
+
+# Model weights (auto-download on first run, don't need to be in git)
+*.pt
+*.pth
+
+# Generated outputs (don't commit large/generated files)
+analytics_log.csv
+output*.mp4
+*.avi
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
