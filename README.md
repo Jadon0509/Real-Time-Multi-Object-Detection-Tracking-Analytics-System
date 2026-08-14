@@ -169,5 +169,4 @@ pytest tests/ -v
 - Fine-tune YOLOv8 on a custom dataset for domain-specific classes
 - Containerize with Docker for deployment, once the core system is stable
 =======
-# Real-Time-Multi-Object-Detection-Tracking-Analytics-System
->>>>>>> 87e765c1762b35de031a6ab1154e80b59489741d
+
