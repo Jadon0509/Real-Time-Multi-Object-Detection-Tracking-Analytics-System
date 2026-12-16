@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Real-Time Multi-Object Detection, Tracking & Analytics System
 
 An end-to-end computer vision system that detects objects in real time, tracks
@@ -9,6 +8,8 @@ statistics over a REST API — all driven by a single YAML config file.
 Built with **YOLOv8 (Ultralytics)** for detection + instance segmentation,
 **DeepSORT** for multi-object tracking, and **FastAPI** for serving live
 analytics.
+
+[Model guide](MODELS.md) · [Configuration](config.yaml) · [Example analytics](analytics_log_example.csv) · [Tests](tests)
 
 ## Why this exists
 Most "object detection" demos stop at drawing boxes on a video. This project
@@ -40,8 +41,7 @@ those numbers available both as a logged CSV and as a live JSON API.
 
 Each stage is a separate module with a narrow responsibility, so any one piece
 (e.g. swap YOLOv8 for a custom-trained model, or DeepSORT for ByteTrack) can be
-replaced without touching the rest — the kind of separation an interviewer
-will expect from someone who's shipped more than a single script.
+replaced independently.
 
 ## Features
 - **Detection**: YOLOv8 pretrained on COCO (80 classes), configurable confidence threshold and class filter
@@ -131,7 +131,7 @@ pytest tests/ -v
 `Python` · `PyTorch` · `Ultralytics YOLOv8` (detection + segmentation) · `YOLO-World`
 (open-vocabulary detection) · `OpenCV` · `DeepSORT` · `FastAPI` / `Uvicorn` · `PyYAML` · `Pytest`
 
-## Resume Bullet
+## Project summary
 > Designed and built a modular real-time computer vision system (YOLOv8 +
 > DeepSORT) performing object detection, instance segmentation, and
 > multi-object tracking, with an open-vocabulary (YOLO-World) mode for
@@ -139,7 +139,7 @@ pytest tests/ -v
 > analytics, CSV event logging, and a FastAPI endpoint serving live
 > statistics — covered by automated smoke tests.
 
-## Interview talking points (why this design)
+## Design decisions
 - **Why DeepSORT over simple centroid tracking**: DeepSORT combines motion
   (Kalman filter) with an appearance embedding, so IDs survive brief
   occlusion (e.g. one person walking behind another) — plain centroid
@@ -168,5 +168,3 @@ pytest tests/ -v
 - Push analytics to a time-series DB (InfluxDB/Prometheus) for a Grafana dashboard
 - Fine-tune YOLOv8 on a custom dataset for domain-specific classes
 - Containerize with Docker for deployment, once the core system is stable
-=======
-
