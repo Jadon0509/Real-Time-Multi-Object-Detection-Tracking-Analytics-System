@@ -24,11 +24,12 @@ latest_stats: Optional[FrameStats] = None
 
 
 def _resolve_source(source: str):
-    return int(source) if source.isdigit() else source
+    return int(source) if str(source).isdigit() else source
 
 
 def run_pipeline(config: AppConfig):
     global latest_stats
+    latest_stats = None
 
     logger.info("Loading model: %s (segmentation=%s, open_vocab=%s)",
                 config.model_path, config.use_segmentation, bool(config.open_vocab_prompts))
@@ -41,20 +42,23 @@ def run_pipeline(config: AppConfig):
     source = _resolve_source(config.source)
     cap = cv2.VideoCapture(source)
     if not cap.isOpened():
+        cap.release()
         raise RuntimeError(f"Could not open video source: {config.source}")
 
-    fps_in = cap.get(cv2.CAP_PROP_FPS) or 30
-    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-
     writer = None
-    if config.save_path:
-        fourcc = cv2.VideoWriter_fourcc(*"mp4v")
-        writer = cv2.VideoWriter(config.save_path, fourcc, fps_in, (width, height))
-        logger.info("Saving annotated output to %s", config.save_path)
-
-    frame_idx = 0
     try:
+        fps_in = cap.get(cv2.CAP_PROP_FPS) or 30
+        width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+        height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+
+        if config.save_path:
+            fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+            writer = cv2.VideoWriter(config.save_path, fourcc, fps_in, (width, height))
+            if not writer.isOpened():
+                raise RuntimeError(f"Cannot open output video: {config.save_path}")
+            logger.info("Saving annotated output to %s", config.save_path)
+
+        frame_idx = 0
         while True:
             ok, frame = cap.read()
             if not ok:
@@ -85,7 +89,8 @@ def run_pipeline(config: AppConfig):
         cap.release()
         if writer is not None:
             writer.release()
-        cv2.destroyAllWindows()
+        if config.display:
+            cv2.destroyAllWindows()
 
     logger.info("Frames processed: %d | Unique objects seen: %d",
                 frame_idx, len(analytics.unique_ids_seen))
