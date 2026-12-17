@@ -1,0 +1,37 @@
+name: Project checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install pyyaml
+          python -m compileall -q app main.py
+          python - <<'PY'
+          from types import SimpleNamespace
+          from tempfile import TemporaryDirectory
+          from pathlib import Path
+          from app.analytics import AnalyticsEngine
+          from app.config import AppConfig
+          assert AppConfig.from_yaml("config.yaml").line_zones
+          with TemporaryDirectory() as tmp:
+              for path in [None, Path(tmp) / "events.csv"]:
+                  track = SimpleNamespace(in_counts={"gate":1}, out_counts={}, crossing_events=[
+                      dict(track_id=7, class_name="person", zone="gate", direction="IN")])
+                  engine = AnalyticsEngine(path)
+                  obj = SimpleNamespace(track_id=7, class_name="person")
+                  engine.update([obj], track)
+                  result = engine.update([obj], track)
+                  assert result.total_unique_objects == 1 and not track.crossing_events
+                  if path:
+                      assert len(path.read_text().splitlines()) == 2
+          PY
