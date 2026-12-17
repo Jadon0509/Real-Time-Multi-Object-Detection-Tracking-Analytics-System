@@ -12,7 +12,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from app.tracker import ObjectTracker, TrackedObject
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.tracker import ObjectTracker, TrackedObject
 
 
 @dataclass
@@ -56,7 +59,8 @@ class AnalyticsEngine:
                 for ev in tracker.crossing_events:
                     writer.writerow([time.time(), "crossing", ev["track_id"],
                                       ev["class_name"], ev["zone"], ev["direction"]])
-            tracker.crossing_events.clear()
+        # Counters live on the tracker. Events belong only to this frame.
+        tracker.crossing_events.clear()
 
         elapsed = time.time() - self._t_start
         fps = self._frame_count / elapsed if elapsed > 0 else 0.0
